@@ -9,6 +9,9 @@ DIRS=(
 	nvim:.config/nvim
 )
 
+# pull+push dotfiles and nvim config; on failure, pause so tmux doesn't hide the error
+zsh -ic syncrepos || read -rp "syncrepos failed, press Enter to continue..."
+
 for entry in ${DIRS[@]}; do
 	session=${entry%%:*}
 	path=${entry#*:}
