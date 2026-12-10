@@ -114,7 +114,7 @@ elif [[ -x /usr/local/bin/brew ]]; then
 fi
 
 # git pull then push dotfiles and nvim config (pull first so the push isn't rejected)
-alias syncrepos='(cd ~/dotfiles && git pull && git push) && (cd ~/.config/nvim && git pull && git push)'
+alias syncrepos='(cd ~/dotfiles && git pull -q && git push -q && echo "✓ dotfiles") && (cd ~/.config/nvim && git pull -q && git push -q && echo "✓ nvim")'
 
 dbtd() {
     dbt "$@" --defer --state prod_artifacts --favor-state
